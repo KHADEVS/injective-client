@@ -28,15 +28,16 @@ module.
 | Check | What it proves |
 |-------|----------------|
 | Trust Wallet Core's Injective signer vector ([`tests/vectors.rs`](tests/vectors.rs)) | The same key, messages, fee and account give the same transaction bytes, byte for byte. |
-| Testnet transfer with a compressed key: [`7BF26860...178F`](https://testnet.sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/7BF26860B114A67E504C68BA1405E14DD85AB113CB0512D8EA73DD164D66178F), block 150128647 | The chain accepts the signature and the 33-byte key. |
-| Testnet transfer with an uncompressed key: [`F7752CE0...23CB`](https://testnet.sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/F7752CE0D8855E74AD0C72C0409AB0A33FB0539920F330AD7DAC23AA9B0723CB), block 150128661 | The chain accepts a 65-byte key in the signer info (on an account whose key it already knew). |
-| Testnet spot order: [`533588B2...4C8C`](https://testnet.sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/533588B225C1F542D33CDD3B9432BA059836C2B460F3C32EF1B95E0FB7FA4C8C), block 150128702 | The exchange module reads the order as sent: the INJ/USDT book shows a post-only sell of 0.01 at a price of 1000. |
+| Testnet transfer with a compressed key: [`7BF26860...178F`](https://testnet.sentry.exchange.grpc-web.injective.network/api/explorer/v1/txs/7BF26860B114A67E504C68BA1405E14DD85AB113CB0512D8EA73DD164D66178F), block 150128647 | The chain accepts the signature and the 33-byte key. |
+| Testnet transfer with an uncompressed key: [`F7752CE0...23CB`](https://testnet.sentry.exchange.grpc-web.injective.network/api/explorer/v1/txs/F7752CE0D8855E74AD0C72C0409AB0A33FB0539920F330AD7DAC23AA9B0723CB), block 150128661 | The chain accepts a 65-byte key in the signer info (on an account whose key it already knew). |
+| Testnet spot order: [`533588B2...4C8C`](https://testnet.sentry.exchange.grpc-web.injective.network/api/explorer/v1/txs/533588B225C1F542D33CDD3B9432BA059836C2B460F3C32EF1B95E0FB7FA4C8C), block 150128702 | The exchange module reads the order as sent: the INJ/USDT book showed a post-only sell of 0.01 at a price of 1000. |
 | Unit tests | `LegacyDec` wire form, address checksum and prefix, order fields and subaccount IDs. |
 
 The three testnet transactions were sent on 2026-11-24 to `injective-888`
 (v1.21.0-beta.2) by [`examples/testnet.rs`](examples/testnet.rs), which checks
 that the hash it computes is the one the node reports. They carry the memo
-`injective-client prototype`.
+`injective-client prototype`. The links go to Injective's explorer API, which keeps
+the testnet history; the public LCD node keeps only recent blocks.
 
 ## Two details that trip clients up
 
